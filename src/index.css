@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-night text-ivory font-sans antialiased;
+    font-weight: 300;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-medium;
+  }
+  /* Cormorant defaults to old-style figures; times and references read better lining. */
+  .font-serif, h1, h2, h3, h4 {
+    font-variant-numeric: lining-nums;
+  }
+  ::selection {
+    @apply bg-gold/30 text-ivory;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(78%) sepia(30%) saturate(500%) hue-rotate(5deg);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Small-caps label used above headings, like a gallery placard. */
+  .eyebrow {
+    @apply text-[0.7rem] uppercase tracking-luxe text-gold;
+    font-weight: 400;
+  }
+
+  /* Art-gallery frame: hairline gold border with a faint outer mat. */
+  .frame {
+    @apply relative border border-gold/40;
+  }
+  .frame::before {
+    content: '';
+    @apply pointer-events-none absolute -inset-2 border border-gold/15;
+  }
+
+  .divider {
+    @apply mx-auto flex items-center justify-center gap-3 text-gold/70;
+  }
+  .divider::before,
+  .divider::after {
+    content: '';
+    @apply h-px w-12 bg-gradient-to-r from-transparent via-gold/60 to-transparent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs uppercase tracking-[0.25em] transition duration-300 disabled:cursor-not-allowed disabled:opacity-40;
+    font-weight: 500;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-night hover:bg-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold;
+  }
+  .btn-ghost {
+    @apply btn border border-gold/50 text-gold hover:border-gold hover:bg-gold/10;
+  }
+  .btn-sm {
+    @apply px-3.5 py-2 text-[0.65rem] tracking-[0.18em];
+  }
+
+  .field-label {
+    @apply mb-2 block text-[0.68rem] uppercase tracking-[0.22em] text-ivory-muted;
+    font-weight: 400;
+  }
+  .field {
+    @apply w-full rounded-none border border-gold/25 bg-night-900/60 px-4 py-3 text-base text-ivory placeholder:text-ivory-dim/70 transition focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40;
+  }
+  select.field {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23C9A55C'%3E%3Cpath d='M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z'/%3E%3C/svg%3E");
+    background-position: right 0.85rem center;
+    background-size: 1.1rem;
+  }
+  select.field option {
+    @apply bg-night-800 text-ivory;
+  }
+
+  .card {
+    @apply border border-gold/15 bg-night-700/60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
